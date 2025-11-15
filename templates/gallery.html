@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category }} Gallery</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; }
+        img { width: 150px; height: 150px; object-fit: cover; margin: 10px; border-radius: 10px; cursor: pointer; transition: transform 0.2s; }
+        img:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <h1>{{ category }} Gallery</h1>
+    <div>
+        {% for img in images %}
+            <a href="{{ url_for('results', category=category, image_name=img.name) }}">
+                <img src="data:image/jpeg;base64,{{ img.data }}" alt="{{ img.name }}">
+            </a>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Excluded files
+Rapport.docx
+Rapport_DVI1.pdf
+
+# Excluded folder
+__pycache__/

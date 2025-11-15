@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results - {{ category }}</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; }
+        .grid { display: flex; flex-wrap: wrap; justify-content: center; }
+        .card { margin: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 10px; width: 180px; }
+        img { border-radius: 10px; width: 160px; height: 160px; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <h1>{{ category }} - Similarity Results</h1>
+    <h3>Query Image</h3>
+    <img src="data:image/jpeg;base64,{{ query_img }}" alt="Query Image">
+    <h3>Top 6 Similar Images</h3>
+    <div class="grid">
+        {% for r in results %}
+        <div class="card">
+            <img src="data:image/jpeg;base64,{{ r.data }}" alt="{{ r.name }}">
+            <p>{{ r.name }}<br>Distance: {{ r.dist }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    <p><a href="{{ url_for('gallery', category=category) }}">⬅ Back to {{ category }}</a></p>
+</body>
+</html>
